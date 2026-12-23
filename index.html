@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Minia i Minio</title>
-<meta name="game-version" content="20261223104808">
+<meta name="game-version" content="20261223105539">
 <meta name="claude:search" content="Gra 3D na telefon o dwóch misiach, białej Minii i brązowym Miniu. Gracz chodzi po wyspie joystickiem, zbiera drewno, kamienie, glinę, kwiaty, miód i serca, buduje dom etap po etapie, zakłada rodzinę, przygotowuje Wigilię, leci na sylwestra i odwiedza osiem krain z mini-grami. Postaciom wybiera się ubiór, włosy, okulary i brodę. Kolorowa, kreskówkowa przygodówka ze zbieraniem i budowaniem, cozy game.">
 <meta property="og:title" content="Minia i Minio">
 <meta property="og:description" content="Zbierajcie, budujcie dom, załóżcie rodzinę. Gra 3D na telefon.">
@@ -61,9 +61,9 @@ body.show #goal,body.show #bag,body.show #acts{visibility:hidden}
 .side{position:absolute;right:12px;width:46px;height:46px;padding:8px;pointer-events:auto;border-radius:50%}#hward{top:calc(64px + var(--t))}#hshop{top:calc(118px + var(--t))}#hmap{top:calc(172px + var(--t))}
 body.show .side{visibility:hidden}
 #ward,#panel,#mem,#sim,#quiz{justify-content:flex-end;padding-left:10px;padding-right:10px}#ward>div,#panel>div,#mem>div,#sim>div,#quiz>div{width:min(100%,440px);padding:12px 14px 14px}
-#ward .rowx{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 7px;scrollbar-width:none}#ward .rowx button{flex:none;min-height:42px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:13px;background:#fff;font-weight:700;touch-action:pan-x}
-#ward .rowx button.on{background:var(--honey)}#wtab button.on{background:var(--rose)!important}#wopt{flex-wrap:wrap;max-height:146px;overflow-y:auto!important}#wopt button{touch-action:pan-y!important}#ward small{font-size:13px;color:#8a5a2a}
-#wcol button{width:42px;padding:0!important;border-radius:50%!important}#wcol button.on{outline:4px solid var(--honey);outline-offset:1px}#wtip{margin:0 0 4px;font-size:14px}
+#ward .rowx{display:flex;gap:6px;overflow-x:auto;padding:3px 2px 7px;scrollbar-width:none}#ward .rowx button{flex:none;min-height:40px;padding:2px 10px;border:2.5px solid var(--ink);border-radius:13px;background:#fff;font-weight:700;touch-action:pan-x}
+#ward .rowx button.on{background:var(--honey)}#wtab button.on{background:var(--rose)!important}#ward small{font-size:13px;color:#8a5a2a}
+#wcol button{width:40px;padding:0!important;border-radius:50%!important}#wcol button.on{outline:4px solid var(--honey);outline-offset:1px}#wtip{margin:0 0 4px;font-size:14px}#wtip:empty{display:none}#ward>div{padding-top:8px;padding-bottom:12px}#ward{padding-bottom:calc(12px + var(--b))}
 #wname{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:700}#wname[hidden]{display:none}#wkid{flex:1;min-width:0;font:700 17px "Baloo 2",sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:5px 10px}
 #ward .big,#panel .big{width:100%;min-height:50px}
 #pbody{max-height:56vh;overflow-y:auto;margin:8px 0 12px;touch-action:pan-y}#panel h2,#mem h2,#sim h2{margin:0;font-size:21px;line-height:1.15;font-weight:800;text-align:center}#panel h3{margin:12px 0 6px;font-size:17px}
@@ -81,6 +81,7 @@ body.show .side{visibility:hidden}
 #cook .big{width:100%}
 .mini{pointer-events:auto;min-height:44px;border:3px solid var(--ink);border-radius:14px;background:var(--honey);font-weight:700;padding:2px 12px}
 #fail{margin:auto;padding:20px;max-width:340px;text-align:center}
+@media(orientation:landscape) and (max-height:559px){#ward{align-items:flex-end}#ward>div{width:min(56%,440px);max-height:100%;overflow-y:auto}}
 @media(orientation:landscape) and (max-height:500px){#title{padding-top:calc(12px + var(--t))}#title h1{font-size:44px}#goal{max-width:330px}#toast{top:36%}}
 </style>
 </head>
@@ -108,7 +109,7 @@ body.show .side{visibility:hidden}
 </div>
 <div id="card" class="screen" hidden><form class="box"><h2 id="ch"></h2><p id="cp"></p><input id="kidname" maxlength="14" autocomplete="off" aria-label="Imię dziecka"><button class="big ro" id="cb"></button></form></div>
 <div id="cook" class="screen" hidden><div class="box"><h2 id="dish"></h2><p id="cooktip"></p><div id="bar"><div id="zone"></div><div id="mark"></div></div><button class="big ro" id="stir">Mieszaj!</button></div></div>
-<div id="ward" class="screen" hidden><div class="box"><div class="rowx" id="wwho"></div><label id="wname">Imię <input id="wkid" maxlength="14" autocomplete="off"></label><div class="rowx" id="wtab"></div><div class="rowx" id="wopt"></div><div class="rowx" id="wcol"></div><p id="wtip">Wybierz postać i strój</p><button class="big ro" id="wok" type="button">Gotowe</button></div></div>
+<div id="ward" class="screen" hidden><div class="box"><div class="rowx" id="wwho"></div><label id="wname">Imię <input id="wkid" maxlength="14" autocomplete="off"></label><div class="rowx" id="wtab"></div><div class="rowx" id="wopt"></div><div class="rowx" id="wcol"></div><p id="wtip" role="status"></p><button class="big ro" id="wok" type="button">Gotowe</button></div></div>
 <div id="panel" class="screen" hidden><div class="box"><h2 id="ptitle"></h2><div id="pbody"></div><button class="big ro" id="pclose" type="button">Zamknij</button></div></div>
 <div id="mem" class="screen" hidden><div class="box"><h2 id="memt"></h2><div id="memg"></div></div></div>
 <div id="sim" class="screen" hidden><div class="box"><h2 id="simt"></h2><div id="simg"><button type="button" style="background:#ff5d6c" aria-label="Czerwony"></button><button type="button" style="background:#ffd23f" aria-label="Żółty"></button><button type="button" style="background:#5bbf6a" aria-label="Zielony"></button><button type="button" style="background:#3fa7e0" aria-label="Niebieski"></button></div></div></div>
@@ -699,17 +700,20 @@ const cone4=()=>geo('tie',()=>new THREE.ConeGeometry(.08,.34,4)); function onFro
 const all5=()=>[minia,minio,...kids];
 let wi=0,wt='out',wBack=null;
 function wardrobe(){ if(mode!=='play'&&mode!=='title')return; if(A){toast('Najpierw dokończcie zabawę');return} wBack={mode,cine,p:all5().map(a=>[a.p.x,a.p.z,a.yaw])}; stop(); mode='show'; $('title').hidden=true; document.body.classList.add('dressing'); line([[-1.3,5.2],[1.3,5.2],[-2.9,6.6],[0,6.9],[2.9,6.6]]); wi=Math.min(wi,all5().length-1); $('ward').hidden=false; wardUI() }
-function wardUI(){ const P=all5(),a=P[wi],l=lookOf(wi); P.forEach((q,i)=>{q.p.set(i===wi?0:40,0,i===wi?6.2:40+i*2);q.yaw=0;q.root.visible=i===wi}); cine={x:0,z:6.2,d:8.2*(a.s<.9?.82:1),h:.9,ty:a.s<.9?-.15:-.1};
+function wardUI(){ const P=all5(),a=P[wi],l=lookOf(wi); P.forEach((q,i)=>{q.p.set(i===wi?0:40,0,i===wi?6.2:40+i*2);q.yaw=0;q.root.visible=i===wi}); 
   $('wwho').replaceChildren(...P.map((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=q.name;b.className=i===wi?'on':'';b.onclick=()=>{wi=i;wardUI()};return b}));
   $('wname').hidden=wi<2; if(wi>1)$('wkid').value=S.kids[wi-2];
   $('wtab').innerHTML=Object.keys(WTAB).map(k=>`<button type="button" data-t="${k}" class="${k===wt?'on':''}">${WTAB[k]}</button>`).join('');
   $('wopt').innerHTML=WARD[wt].map((n,i)=>{const p=wt==='hat'&&HATP[i]&&!S.own.includes(i)?HATP[i]:0;return `<button type="button" data-o="${i}" class="${l[wt]===i?'on':''}">${n}${p?` <small>${p} monet</small>`:''}</button>`}).join('');
-  const ck={out:'oc',hat:'oc',hair:'hc',beard:'hc',glass:'gc'}[wt], L=ck==='hc'?HAIRC:COL; $('wcol').innerHTML=L.map((c,i)=>`<button type="button" data-c="${i}" aria-label="Kolor ${i+1}" class="${l[ck]%L.length===i?'on':''}" style="background:${c}"></button>`).join('') }
+  const ck={out:'oc',hat:'oc',hair:'hc',beard:'hc',glass:'gc'}[wt], L=ck==='hc'?HAIRC:COL; $('wcol').innerHTML=L.map((c,i)=>`<button type="button" data-c="${i}" aria-label="Kolor ${i+1}" class="${l[ck]%L.length===i?'on':''}" style="background:${c}"></button>`).join(''); for(const i of['wwho','wtab','wopt','wcol']){const o=$(i).querySelector('.on');if(o)$(i).scrollLeft=o.offsetLeft-$(i).offsetLeft-$(i).clientWidth/2+o.offsetWidth/2} wardCam() }
+// postać zawsze w wolnym miejscu nad panelem, niezależnie od wysokości ekranu
+function wardCam(){ if($('ward').hidden)return; const w=innerWidth,h=innerHeight,b=$('ward').firstElementChild.getBoundingClientRect(),side=w>h&&h<560,top=side?h:Math.max(110,b.top),k=all5()[wi].s,H=4.3*k; cine={x:0,z:6.2,d:H*h/(top*2*Math.tan(cam.fov*Math.PI/360))/(cam.aspect<1?1.25:1),h:.5,ty:1.85*k}; cam.setViewOffset(w,h,side?(w-b.left)/2:0,side?0:(h-top)/2,w,h) }
+addEventListener('resize',wardCam);
 $('ward').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; const d=b.dataset,l=lookOf(wi);
-  if(d.t){wt=d.t;wardUI();return} if(d.o!=null){const i=+d.o; if(wt==='hat'&&HATP[i]&&!S.own.includes(i)){if(S.money<HATP[i]){$('wtip').textContent=`Ta czapka kosztuje ${HATP[i]} monet. Macie ${S.money}.`;beep(160,.2,'square',.1);return}S.money-=HATP[i];S.own.push(i);fan()} l[wt]=i; $('wtip').textContent='Wybierz postać i strój'}
+  if(d.t){wt=d.t;wardUI();return} if(d.o!=null){const i=+d.o; if(wt==='hat'&&HATP[i]&&!S.own.includes(i)){if(S.money<HATP[i]){$('wtip').textContent=`Ta czapka kosztuje ${HATP[i]} monet. Macie ${S.money}.`;beep(160,.2,'square',.1);return}S.money-=HATP[i];S.own.push(i);fan()} l[wt]=i; $('wtip').textContent=''}
   else if(d.c!=null)l[{out:'oc',hat:'oc',hair:'hc',beard:'hc',glass:'gc'}[wt]]=+d.c; else return; beep(620,.1,'sine',.15,0,820); dress(); all5()[wi].vy=4; save(); wardUI() });
 $('wkid').addEventListener('input',()=>{const v=$('wkid').value.trim().slice(0,14); if(wi>1&&v){S.kids[wi-2]=v;kids[wi-2].name=v;$('wwho').children[wi].textContent=v;save()}});
-$('wok').onclick=()=>{ $('wkid').blur(); $('ward').hidden=true; document.body.classList.remove('dressing'); all5().forEach((a,i)=>{a.root.visible=true;const q=wBack.p[i];if(q){a.p.set(q[0],0,q[1]);a.yaw=q[2]}}); mode=wBack.mode; cine=wBack.cine; if(mode==='title')$('title').hidden=false; else hud(); save() };
+$('wok').onclick=()=>{ $('wkid').blur(); $('ward').hidden=true; cam.clearViewOffset(); document.body.classList.remove('dressing'); all5().forEach((a,i)=>{a.root.visible=true;const q=wBack.p[i];if(q){a.p.set(q[0],0,q[1]);a.yaw=q[2]}}); mode=wBack.mode; cine=wBack.cine; if(mode==='title')$('title').hidden=false; else hud(); save() };
 $('hward').onclick=$('tward').onclick=()=>{audioOn();wardrobe()};
 
 /* ---------- krainy: bryły ---------- */
