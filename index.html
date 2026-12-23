@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Minia i Minio</title>
+<meta name="game-version" content="20261223102416">
 <meta name="claude:search" content="Gra 3D na telefon o dwóch misiach, białej Minii i brązowym Miniu. Gracz chodzi po wyspie joystickiem, zbiera drewno, kamienie, glinę, kwiaty, miód i serca, buduje dom etap po etapie, zakłada rodzinę, przygotowuje Wigilię i leci na sylwestra na plażę. Kolorowa, kreskówkowa przygodówka ze zbieraniem i budowaniem, cozy game.">
 <meta property="og:title" content="Minia i Minio">
 <meta property="og:description" content="Zbierajcie, budujcie dom, załóżcie rodzinę. Gra 3D na telefon.">
@@ -146,6 +147,7 @@ const GOALS=[
  {n:'Przygotujcie plażową imprezę',need:{coconut:12,shell:12},done:'Lampiony się palą!'},
  {n:'Rozstawcie fajerwerki',need:{rocket:12,pineapple:10},pad:[-6,10],scene:'party'}];
 const GROWN=10,TREE=11,DECOR=12,COOK=12,EVE=15,GIFTS=16,SHOP=17,TRAVEL=18,BEACH=19,PARTY=20,END=21;
+// Zapis graczy: nie zmieniać KEY ani kolejności GOALS; nowe etapy dopisywać tylko na końcu, inaczej postęp się przesunie.
 const KEY='minia-minio-v1';
 const fresh=()=>({stage:0,inv:Object.fromEntries(TYPES.map(k=>[k,0])),place:'beach',paid:{},kids:[],lead:0,mute:false});
 let S=fresh();
@@ -528,7 +530,17 @@ const hot=window.claude&&window.claude.hot;
 const start=d=>{ if(d&&d.S)adopt(d.S); setup(); camP.set(0,6,22); if(d&&d.on)play(); requestAnimationFrame(loop) };
 if(hot&&hot.snapshot)hot.snapshot(()=>({S,on:mode!=='title'}));
 if(hot&&hot.ready)hot.ready(start); else start(hot&&hot.data||{});
-window.game={get W(){return W},kidsAll:()=>[minia,minio,...kids],get S(){return S},set S(v){S=v},tick,setup,play,lead,pal,nodes,picks,kids,keys:k=>{keys=k},target,hud,jump,hug,PAD,mode:()=>mode,draw:()=>R.render(scene,cam),info:()=>R.info.render};
+// samoczynna aktualizacja: nowa wersja pod tym samym adresem, postęp zostaje w localStorage
+const VER=s=>(/name="game-version" content="20261223102416"]+)"/.exec(s)||[])[1], mine=document.querySelector('meta[name=game-version]').content;
+let checking=0,found=0,lastCheck=0;
+const ses=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+async function check(){ if(window.claude||!location.protocol.startsWith('http')||checking||Date.now()-lastCheck<20000)return; checking=1; lastCheck=Date.now();
+  try{ const q=await fetch(location.pathname,{cache:'reload'}), v=q.ok&&VER(await q.text()); if(v&&v!==mine&&ses('mm-tried')!==v)found=v }catch(e){} checking=0; apply() }
+function apply(){ if(!found||mode==='show'||!$('card').hidden)return; const v=found; found=0; ses('mm-tried',v); save(); if(mode==='play'){ses('mm-resume','1');toast('Nowa wersja gry! Postęp zapisany',2000);setTimeout(()=>{save();location.reload()},1600)} else location.reload() }
+if(ses('mm-resume')){ses('mm-resume',null);play();toast('Gra zaktualizowana!',2600)}
+addEventListener('pointerdown',()=>{if(mode!=='title'&&(!AC||AC.state==='suspended'))audioOn()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()}); setInterval(()=>{if(!document.hidden){if(found)apply();else if(Date.now()-lastCheck>240000)check()}},5000); check();
+window.game={check,get W(){return W},kidsAll:()=>[minia,minio,...kids],get S(){return S},set S(v){S=v},tick,setup,play,lead,pal,nodes,picks,kids,keys:k=>{keys=k},target,hud,jump,hug,PAD,mode:()=>mode,draw:()=>R.render(scene,cam),info:()=>R.info.render};
 }
 try{ boot() }catch(e){ console.error(e); $('title').hidden=true; $('fail').hidden=false }
 }
