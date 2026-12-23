@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Minia i Minio</title>
-<meta name="game-version" content="20261223122914">
+<meta name="game-version" content="20261223124101">
 <meta name="claude:search" content="Gra 3D na telefon o dwóch misiach, białej Minii i brązowym Miniu. Gracz chodzi po wyspie joystickiem, zbiera drewno, kamienie, glinę, kwiaty, miód i serca, buduje dom etap po etapie, zakłada rodzinę, przygotowuje Wigilię, leci na sylwestra i odwiedza osiem krain z mini-grami. Postaciom wybiera się ubiór, włosy, okulary i brodę. Kolorowa, kreskówkowa przygodówka ze zbieraniem i budowaniem, cozy game.">
 <meta property="og:title" content="Minia i Minio">
 <meta property="og:description" content="Zbierajcie, budujcie dom, załóżcie rodzinę. Gra 3D na telefon.">
@@ -1377,7 +1377,9 @@ $('build').addEventListener('click',e=>{ const b=e.target.closest('button');if(!
   if(d.ba){const o=S.bd.o[bSel];if(d.ba==='put')bPlace();if(d.ba==='rot'){bGh.r=(bGh.r+1)%4;bGhMove(bGh.x,bGh.z)}if(d.ba==='no'){bGhost(null);bT={t:'hand'};bUiDraw(1)}if(d.ba==='move'){const i=bSel;bSel=-1;bT={t:'obj',k:o[0]};bGhost(o[0],o[1],o[2],o[3],i);bUiDraw(1);bTip('Przeciągnij na nowe miejsce')}if(d.ba==='turn'){const r=(o[3]+1)%4;if(oFits(o[0],o[1],o[2],r,bSel)){bSnap();o[3]=r;bDraw();const[w,q]=bSz(o[0],r);bPreview([[o[1],o[2],w,q]],true);save();bUiDraw(1)}else bTip('Nie ma miejsca na obrót')}if(d.ba==='sell'){bSnap();S.money+=back70(FK[o[0]].p);S.bd.o.splice(bSel,1);bSel=-1;bPreview(null);bDraw();save();bUiDraw(1);beep(880,.15,'sine',.2,0,1320);bTip('Sprzedane')}}
   if(b.id==='bundo'){const u=bUndo.pop();if(u){[S.bd,S.money]=JSON.parse(u);bGhost(null);bSel=-1;bPreview(null);bDraw();save();bUiDraw(1);bTip('Cofnięte')}} if(b.id==='bwall'){bShow=!bShow;bCut();b.textContent=bShow?'Dach':'Wnętrze'} if(b.id==='bdone')buildEnd() });
 $('hbuild').onclick=()=>build(); addEventListener('resize',()=>{if(bOn){bFit();bView()}});
-function bTick(){ if(mode==='play'&&!S.bd.seen&&S.stage>=4&&!A&&atHome()&&time>8){S.bd.seen=1;toast('Nowość! Młotek po prawej: budujcie własny dom z pokojami i meblami',4500);bTick.n=time+14} if(mode==='play'&&!S.fm.seen&&S.stage>=4&&!A&&atHome()&&time>(bTick.n||8)){S.fm.seen=1;if(!S.fm.lv)toast('Nowość! Farma: czerwona stodoła po prawej. Hodujcie i sprzedawajcie zwierzęta',4500)} if(!bOn){const c=atHome()&&bIn(lead().p.x,lead().p.z,1.6)&&mode!=='title'?1:0;if(c!==bCutNow)bCut()} for(const m of bAnim){if(m.tv)m.material=flatM(['#7ad4f0','#ffb3cf','#a9dc7c','#ffd45c'][(time*.6|0)%4]);if(m.fl)m.scale.y=1+Math.sin(time*11)*.2} bdG.visible=mode!=='title'||true; bdUI.visible=bOn }
+function bTick(){ if(mode==='play'&&!S.bd.seen&&S.stage>=4&&!A&&atHome()&&time>8){S.bd.seen=1;toast('Nowość! Młotek po prawej: budujcie własny dom z pokojami i meblami',4500);bTick.n=time+14} if(mode==='play'&&!S.fm.seen&&S.stage>=4&&!A&&atHome()&&time>(bTick.n||8)){S.fm.seen=1;if(!S.fm.lv)toast('Nowość! Farma: czerwona stodoła po prawej. Hodujcie i sprzedawajcie zwierzęta',4500)} if(!bOn){const c=atHome()&&bIn(lead().p.x,lead().p.z,1.6)&&mode!=='title'?1:0;if(c!==bCutNow)bCut()} for(const m of bAnim){if(m.tv)m.material=flatM(['#7ad4f0','#ffb3cf','#a9dc7c','#ffd45c'][(time*.6|0)%4]);if(m.fl)m.scale.y=1+Math.sin(time*11)*.2} bdUI.visible=bOn;
+  // dachy starego domu i domek na drzewie nie mogą zasłaniać wnętrza
+  const hd=mode!=='title'&&S.stage>=4&&(bOn||!!bCutNow); if(hd){for(const i of[1,2,3])parts[i].visible=false;for(const o of homeX.children)o.visible=!(o.position.z<-.05&&Math.abs(o.position.x)<14)}else if(bTick.hd){syncHouse();for(const o of homeX.children)o.visible=true} bTick.hd=hd }
 
 /* sprzedaż surowców */
 const NOSELL=['coin','star','gift','suitcase','rocket','heart'], sellP=t=>{const w=WK.find(w=>t.startsWith(w)&&/\d$/.test(t));return w?2+(chOf(w)/3|0):{honey:4,fish:5,pineapple:4,coconut:3,bauble:3}[t]||2};
