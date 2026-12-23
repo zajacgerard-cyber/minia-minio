@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Minia i Minio</title>
-<meta name="game-version" content="20261223102416">
+<meta name="game-version" content="20261223102523">
 <meta name="claude:search" content="Gra 3D na telefon o dwóch misiach, białej Minii i brązowym Miniu. Gracz chodzi po wyspie joystickiem, zbiera drewno, kamienie, glinę, kwiaty, miód i serca, buduje dom etap po etapie, zakłada rodzinę, przygotowuje Wigilię i leci na sylwestra na plażę. Kolorowa, kreskówkowa przygodówka ze zbieraniem i budowaniem, cozy game.">
 <meta property="og:title" content="Minia i Minio">
 <meta property="og:description" content="Zbierajcie, budujcie dom, załóżcie rodzinę. Gra 3D na telefon.">
@@ -531,7 +531,7 @@ const start=d=>{ if(d&&d.S)adopt(d.S); setup(); camP.set(0,6,22); if(d&&d.on)pla
 if(hot&&hot.snapshot)hot.snapshot(()=>({S,on:mode!=='title'}));
 if(hot&&hot.ready)hot.ready(start); else start(hot&&hot.data||{});
 // samoczynna aktualizacja: nowa wersja pod tym samym adresem, postęp zostaje w localStorage
-const VER=s=>(/name="game-version" content="20261223102416"]+)"/.exec(s)||[])[1], mine=document.querySelector('meta[name=game-version]').content;
+const VER=s=>(/<meta name="game-version" content="([^"]+)"/.exec(s)||[])[1], mine=document.querySelector('meta[name=game-version]').content;
 let checking=0,found=0,lastCheck=0;
 const ses=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
 async function check(){ if(window.claude||!location.protocol.startsWith('http')||checking||Date.now()-lastCheck<20000)return; checking=1; lastCheck=Date.now();
