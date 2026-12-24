@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zainstaluj grę Minia i Minio</title>
+<meta name="description" content="Dwa misie budują dom, farmę i całą osadę. Gra na telefon, bez opłat i bez reklam.">
+<meta property="og:title" content="Minia i Minio: gra na telefon"><meta property="og:description" content="Stuknij i zainstaluj. Bez opłat i bez reklam."><meta property="og:type" content="website">
+<meta property="og:url" content="https://zajacgerard-cyber.github.io/minia-minio/instaluj.html"><meta property="og:image" content="https://zajacgerard-cyber.github.io/minia-minio/ikony/ikona-512.png">
+<meta name="theme-color" content="#8fd8f7"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikony/ikona-192.png"><link rel="apple-touch-icon" href="ikony/maska-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(#8fd8f7,#cdeffc 55%,#a5d977 55.200%,#8cc765);color:#4a2318;font:500 18px/1.4 "Baloo 2",system-ui,sans-serif}
+main{width:min(100%,430px);background:#fffaf3;border:3px solid #4a2318;border-radius:28px;box-shadow:0 6px 0 #4a2318;padding:22px 20px 24px;text-align:center}
+img{width:148px;height:148px;border-radius:32px;border:3px solid #4a2318;display:block;margin:0 auto 12px}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px;font-weight:800}p{margin:0 0 14px}
+.b{display:block;width:100%;min-height:60px;padding:12px;margin:0 0 12px;border:3px solid #4a2318;border-radius:20px;background:#8fdc7c;color:#4a2318;font-family:inherit;font-weight:800;font-size:22px;line-height:1.3;text-decoration:none;box-shadow:0 4px 0 #4a2318;cursor:pointer}.b:active{transform:translateY(4px);box-shadow:none}.b.dr{background:#fff;font-size:18px;min-height:52px}
+.b:focus-visible{outline:4px solid #ff7d8c;outline-offset:3px}
+ol{text-align:left;margin:0 0 16px;padding:14px 14px 14px 38px;background:#fff3dc;border-radius:18px}li{margin:4px 0}small{display:block;font-size:15px;color:#6b4a3e}
+</style></head><body><main>
+<img src="ikony/ikona-512.png" alt="Misie Minia i Minio"><h1>Minia i Minio</h1><p>Dwa misie budują dom, farmę i całą osadę. Bez opłat i bez reklam.</p>
+<p id="stan" role="status" hidden></p>
+<button class="b" id="inst" hidden>Zainstaluj grę</button>
+<a class="b" id="chrome" hidden>Otwórz w Chrome</a>
+<div id="recz" hidden></div>
+<a class="b dr" id="graj" href="./">Zagraj bez instalowania</a>
+<small>Gra sama się aktualizuje, a postęp zostaje w telefonie. Po pierwszym uruchomieniu działa też bez internetu.</small>
+</main><script>
+const $=i=>document.getElementById(i),U=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(U)||/Macintosh/.test(U)&&navigator.maxTouchPoints>1,and=/Android/.test(U),wKom=/FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|Snapchat|TikTok|musical_ly|; wv\)/i.test(U),apka=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+let P=null,koniec=0; const napis=t=>{$('stan').innerHTML='<b>'+t+'</b>';$('stan').hidden=false}, kroki=L=>{$('recz').innerHTML='<ol>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ol>';$('recz').hidden=false};
+const pokaz=()=>{ if(P||koniec)return; kroki(ios?['Otwórz tę stronę w Safari.','Stuknij przycisk udostępniania (kwadrat ze strzałką w górę).','Wybierz „Do ekranu początkowego”, a potem „Dodaj”.']:and?['Stuknij menu przeglądarki (⋮ albo ≡).','Wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.','Potwierdź. Ikona gry pojawi się wśród aplikacji.']:['Otwórz tę stronę na telefonie z Androidem.','Stuknij „Zainstaluj grę”.']) };
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(and&&wKom)return;P=e;$('inst').hidden=false;$('recz').hidden=true});
+$('inst').onclick=async()=>{ if(!P)return; const p=P;P=null;p.prompt();const w=await p.userChoice; $('inst').hidden=true; if(w.outcome==='accepted'){koniec=1;napis('Instaluję! Za chwilę ikona gry pojawi się na telefonie.')}else pokaz() };
+addEventListener('appinstalled',()=>{koniec=1;$('inst').hidden=$('recz').hidden=true;napis('Gotowe! Otwórz grę ikoną z misiami.')});
+if(apka)location.replace('./');
+else if(and&&wKom){ $('chrome').href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href.split('#')[0])+';end'; $('chrome').hidden=false; napis('Najpierw otwórz tę stronę w Chrome, tam zainstalujesz grę.') }
+else setTimeout(pokaz,ios?0:3500);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

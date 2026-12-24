@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Minia i Minio</title>
-<meta name="game-version" content="20261224215510">
+<meta name="game-version" content="20261224220218">
 <meta name="claude:search" content="Gra 3D na telefon o dwóch misiach, białej Minii i brązowym Miniu. Gracz chodzi po wyspie joystickiem, zbiera drewno, kamienie, glinę, kwiaty, miód i serca, buduje dom etap po etapie, zakłada rodzinę, przygotowuje Wigilię, leci na sylwestra i odwiedza osiem krain z mini-grami. Postaciom wybiera się ubiór, włosy, okulary i brodę. Kolorowa, kreskówkowa przygodówka ze zbieraniem i budowaniem, cozy game.">
 <meta property="og:title" content="Minia i Minio">
 <meta property="og:description" content="Zbierajcie, budujcie dom, załóżcie rodzinę. Gra 3D na telefon.">
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8fd8f7"><link rel="icon" href="ikony/ikona-192.png"><link rel="apple-touch-icon" href="ikony/maska-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Minia i Minio">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#4a2318;--paper:#fffaf3;--rose:#ff7d8c;--honey:#ffc04d;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
@@ -145,6 +146,7 @@ body:has(#kp:not([hidden])) #toast,body:has(#tug:not([hidden])) #toast{visibilit
 .beds i svg{width:32px;height:32px}
 @media(max-width:370px){#panel.shop h2 .bk{font-size:0!important;min-width:44px}#panel.shop h2 .bk::before{content:'‹';font-size:26px;line-height:1}.shop #ptitle{font-size:18px;gap:6px}.shop #ptitle em{font-size:16px;padding:5px 7px}#panel.shop h2 .bk{font-size:14px;padding:0 8px 0 6px}}@media(max-width:350px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.gds{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
 @media(max-height:480px){#panel.shop>.box{width:min(100%,760px)}.tl{grid-template-columns:repeat(6,minmax(0,1fr))}.pnav svg{width:22px;height:22px}}
+#tinst{margin-top:12px;min-height:50px;border:3px solid var(--ink);background:#8fdc7c;border-radius:16px;padding:2px 20px;font-weight:800;font-size:18px}
 </style>
 </head>
 <body>
@@ -170,6 +172,7 @@ body:has(#kp:not([hidden])) #toast,body:has(#tug:not([hidden])) #toast{visibilit
   <p>Zbudujcie dom, załóżcie rodzinę, świętujcie razem</p>
   <div id="pick"><button class="big" id="asMinia">Gram Minią</button><button class="big br" id="asMinio">Gram Miniem</button></div>
   <button id="tward">Przebieralnia</button>
+  <button id="tinst" hidden>Zainstaluj na telefonie</button>
   <button id="reset" hidden>Zacznij od nowa</button>
 </div>
 <div id="card" class="screen" hidden><form class="box"><h2 id="ch"></h2><p id="cp"></p><input id="kidname" maxlength="14" autocomplete="off" aria-label="Imię dziecka"><button class="big ro" id="cb"></button></form></div>
@@ -2632,7 +2635,7 @@ function seaTick(dt){ const on=W==='sea'; if(on!==atlS){atlS=on;$('morze').class
     if(play&&!A&&o.pet<=0&&near<D.r)atlHi(o) } }
 /* ---------- menu po prawej, album, cel na dziś, przenoszenie gry ---------- */
 // S.al: p - odkryte {strona:{klucz:1}}, r - odebrane nagrody; S.dz: d dzień, a zadania [{i,n,b,ok}], g wszystko zrobione, n dni
-const NOWE=[['Zatrudnianie sąsiadów','Pracują za monety albo za Wasze towary: na farmie, w polu, w sadzie, w stolarni i na straganie'],['Sad owocowy','6 drzew i 6 krzewów. Rodzą owoce wiele razy, także z pomocą rodziny'],['Owocowe przetwory','11 nowych: szarlotka, lemoniada, powidła, muffiny i inne'],['Nowy sklep i osada','Większe obrazki, pasek działów i stan każdego budynku'],['Stragan ze wszystkim','Sprzedacie na nim zwierzęta, kwiaty, plony, ryby, meble i wyroby'],['Przetwory','Dżemy, sery, szaliki, perfumy i inne'],['Skrzynia z nawozem i taczki','Skrzynia stoi przy farmie, a nawóz wozi się taczką'],['Zwierzęta w każdej krainie','Farma, las, pustynia, lód, słodycze, dinozaury i Księżyc mają własnych mieszkańców'],['Nowe krajobrazy','Budowle, rośliny i światło pasują do krainy'],['Muzyka krain','Każda kraina ma swoją melodię i odgłosy'],['Mieszkańcy osady','Wprowadzają się, mają prośby i zostają przyjaciółmi'],['Ładniejsza osada','Kolory dachów, kwiaty, latarnie i chorągiewki'],['Krótsze krainy','Każda kraina ma 12 etapów zamiast 26'],['Atrakcje krain','W każdej krainie przejażdżka po obręcze i szukanie skarbu'],['Porządek na ekranie','Rzadziej używane przyciski są teraz w menu po prawej'],['Album odkryć','Zwierzęta, ryby, rośliny, pogoda i krainy. Pełna strona daje nagrodę'],['Cel na dziś','Trzy małe zadania i niespodzianka'],['Przenoszenie gry','Kod albo plik zapisu na inny telefon'],['Głód nie zatrzymuje pracy','Głodna rodzina pracuje wolniej, ale nie staje'],['Podwodna Atlantyda','Nurkowanie w piankach i 12 gatunków zwierząt']];
+const NOWE=[['Gra jako aplikacja','Zainstalujcie ją przyciskiem na ekranie tytułowym. Działa też bez internetu'],['Zatrudnianie sąsiadów','Pracują za monety albo za Wasze towary: na farmie, w polu, w sadzie, w stolarni i na straganie'],['Sad owocowy','6 drzew i 6 krzewów. Rodzą owoce wiele razy, także z pomocą rodziny'],['Owocowe przetwory','11 nowych: szarlotka, lemoniada, powidła, muffiny i inne'],['Nowy sklep i osada','Większe obrazki, pasek działów i stan każdego budynku'],['Stragan ze wszystkim','Sprzedacie na nim zwierzęta, kwiaty, plony, ryby, meble i wyroby'],['Przetwory','Dżemy, sery, szaliki, perfumy i inne'],['Skrzynia z nawozem i taczki','Skrzynia stoi przy farmie, a nawóz wozi się taczką'],['Zwierzęta w każdej krainie','Farma, las, pustynia, lód, słodycze, dinozaury i Księżyc mają własnych mieszkańców'],['Nowe krajobrazy','Budowle, rośliny i światło pasują do krainy'],['Muzyka krain','Każda kraina ma swoją melodię i odgłosy'],['Mieszkańcy osady','Wprowadzają się, mają prośby i zostają przyjaciółmi'],['Ładniejsza osada','Kolory dachów, kwiaty, latarnie i chorągiewki'],['Krótsze krainy','Każda kraina ma 12 etapów zamiast 26'],['Atrakcje krain','W każdej krainie przejażdżka po obręcze i szukanie skarbu'],['Porządek na ekranie','Rzadziej używane przyciski są teraz w menu po prawej'],['Album odkryć','Zwierzęta, ryby, rośliny, pogoda i krainy. Pełna strona daje nagrodę'],['Cel na dziś','Trzy małe zadania i niespodzianka'],['Przenoszenie gry','Kod albo plik zapisu na inny telefon'],['Głód nie zatrzymuje pracy','Głodna rodzina pracuje wolniej, ale nie staje'],['Podwodna Atlantyda','Nurkowanie w piankach i 12 gatunków zwierząt']];
 const MNS=[['hward','Garderoba'],['hbuild','Budowanie'],['hfarm','Farma'],['hmap','Mapa krain'],['hhelp','Pomoc'],['mute','Dźwięk']];
 $('hmenu').innerHTML=svg('<path d="M4 7h16M4 12h16M4 17h16" stroke-width="2.6"/>');
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
@@ -3074,6 +3077,11 @@ const start=d=>{ if(d&&d.S)adopt(d.S); setup(); camP.set(0,6,22); if(d&&d.on)pla
 if(hot&&hot.snapshot)hot.snapshot(()=>({S,on:mode!=='title'}));
 if(hot&&hot.ready)hot.ready(start); else start(hot&&hot.data||{});
 // samoczynna aktualizacja: nowa wersja pod tym samym adresem, postęp zostaje w localStorage
+// aplikacja na telefon: działanie bez internetu i przycisk instalacji na ekranie tytułowym
+if(!window.claude&&'serviceWorker'in navigator&&(location.protocol==='https:'||/[?&]sw/.test(location.search)))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let insP=null; addEventListener('beforeinstallprompt',e=>{e.preventDefault();insP=e;$('tinst').hidden=false}); addEventListener('appinstalled',()=>{$('tinst').hidden=true;toast('Gotowe! Ikona gry jest na telefonie',2600)});
+$('tinst').onclick=()=>{if(insP){insP.prompt();insP=null;$('tinst').hidden=true}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='title')save()});
 const VER=s=>(/<meta name="game-version" content="([^"]+)"/.exec(s)||[])[1], mine=document.querySelector('meta[name=game-version]').content;
 let checking=0,found=0,lastCheck=0;
 const ses=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
