@@ -24,7 +24,7 @@ ol{text-align:left;margin:0 0 16px;padding:14px 14px 14px 38px;background:#fff3d
 <a class="b dr" id="graj" href="./">Zagraj bez instalowania</a>
 <small>Gra sama się aktualizuje, a postęp zostaje w telefonie. Po pierwszym uruchomieniu działa też bez internetu.</small>
 </main><script>
-const $=i=>document.getElementById(i),U=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(U)||/Macintosh/.test(U)&&navigator.maxTouchPoints>1,and=/Android/.test(U),wKom=/FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|Snapchat|TikTok|musical_ly|; wv\)/i.test(U),apka=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const $=i=>document.getElementById(i),U=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(U)||/Macintosh/.test(U)&&navigator.maxTouchPoints>1,and=/Android/.test(U),wKom=/FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|Snapchat|TikTok|musical_ly|; wv\)/i.test(U),apka=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone;
 let P=null,koniec=0; const napis=t=>{$('stan').innerHTML='<b>'+t+'</b>';$('stan').hidden=false}, kroki=L=>{$('recz').innerHTML='<ol>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ol>';$('recz').hidden=false};
 const pokaz=()=>{ if(P||koniec)return; kroki(ios?['Otwórz tę stronę w Safari.','Stuknij przycisk udostępniania (kwadrat ze strzałką w górę).','Wybierz „Do ekranu początkowego”, a potem „Dodaj”.']:and?['Stuknij menu przeglądarki (⋮ albo ≡).','Wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.','Potwierdź. Ikona gry pojawi się wśród aplikacji.']:['Otwórz tę stronę na telefonie z Androidem.','Stuknij „Zainstaluj grę”.']) };
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(and&&wKom)return;P=e;$('inst').hidden=false;$('recz').hidden=true});
